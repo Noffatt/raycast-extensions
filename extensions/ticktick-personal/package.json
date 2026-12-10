@@ -1,0 +1,125 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "ticktick-personal",
+  "title": "TickTick",
+  "description": "Create, complete and search TickTick tasks with natural-language dates and times.",
+  "icon": "extension-icon.png",
+  "author": "noah_moffatt",
+  "categories": [
+    "Productivity"
+  ],
+  "license": "MIT",
+  "platforms": [
+    "Windows"
+  ],
+  "commands": [
+    {
+      "name": "create-task",
+      "title": "Create Task",
+      "subtitle": "TickTick",
+      "description": "Create a TickTick task with a natural-language date/time and a live preview.",
+      "mode": "view"
+    },
+    {
+      "name": "quick-add-task",
+      "title": "Quick Add Task",
+      "subtitle": "TickTick",
+      "description": "Type one line like \"Pay rent next Friday at 9am !high ~Home #bills\" and it is created instantly.",
+      "mode": "no-view",
+      "arguments": [
+        {
+          "name": "text",
+          "placeholder": "Pay rent fri 9am !high ~Home",
+          "type": "text",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "complete-task",
+      "title": "Complete Task",
+      "subtitle": "TickTick",
+      "description": "Overdue, today and upcoming tasks. Press Enter to complete.",
+      "mode": "view"
+    },
+    {
+      "name": "search-tasks",
+      "title": "Search Tasks",
+      "subtitle": "TickTick",
+      "description": "Search open tasks across all lists and the Inbox.",
+      "mode": "view"
+    }
+  ],
+  "preferences": [
+    {
+      "name": "clientId",
+      "title": "TickTick Client ID",
+      "description": "From developer.ticktick.com → Manage Apps. Not needed if you use a Manual Access Token.",
+      "type": "textfield",
+      "required": false
+    },
+    {
+      "name": "clientSecret",
+      "title": "TickTick Client Secret",
+      "description": "From developer.ticktick.com → Manage Apps. Not needed if you use a Manual Access Token.",
+      "type": "password",
+      "required": false
+    },
+    {
+      "name": "accessToken",
+      "title": "Manual Access Token (optional)",
+      "description": "If set, skips the OAuth browser flow and uses this bearer token directly.",
+      "type": "password",
+      "required": false
+    },
+    {
+      "name": "region",
+      "title": "Region",
+      "description": "TickTick (global) or Dida365 (China).",
+      "type": "dropdown",
+      "required": false,
+      "default": "ticktick",
+      "data": [
+        {
+          "title": "TickTick (ticktick.com)",
+          "value": "ticktick"
+        },
+        {
+          "title": "Dida365 (dida365.com)",
+          "value": "dida365"
+        }
+      ]
+    },
+    {
+      "name": "addReminder",
+      "title": "Reminders",
+      "label": "Add a reminder to tasks that have a date",
+      "description": "Timed tasks remind at the due time; all-day tasks remind at 9:00 AM that day.",
+      "type": "checkbox",
+      "required": false,
+      "default": true
+    }
+  ],
+  "scripts": {
+    "build": "ray build",
+    "dev": "ray develop",
+    "lint": "ray lint",
+    "fix-lint": "ray lint --fix",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@raycast/api": "^2.16.0",
+    "@raycast/utils": "^2.3.3",
+    "chrono-node": "^2.10.3"
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "^2.2.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "eslint": "^9.39.5",
+    "prettier": "^3.10.2",
+    "typescript": "~6.0.0",
+    "vitest": "^5.1.2"
+  }
+}
