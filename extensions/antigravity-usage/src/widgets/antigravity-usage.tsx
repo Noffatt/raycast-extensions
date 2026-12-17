@@ -50,7 +50,7 @@ async function openFullUsageCommand(): Promise<void> {
 export default function AntigravityUsageWidget() {
   const prefs = getPreferenceValues<WidgetPreferences>();
   const variant: GaugeVariant = prefs.gaugeVariant === "dial" ? "dial" : "ring";
-  const displayMode: DisplayMode = prefs.displayMode === "used" ? "used" : "remaining";
+  const displayMode: DisplayMode = prefs.displayMode === "remaining" ? "remaining" : "used";
   const sortOrder: SortOrder = prefs.sortOrder === "default" ? "default" : "most-used";
   const showThirdParty = prefs.showThirdParty ?? true;
 
@@ -80,7 +80,7 @@ export default function AntigravityUsageWidget() {
       {buckets.map((bucket) => {
         const fraction = getDisplayFraction(bucket, displayMode);
         const value = formatPercent(fraction);
-        const subtitle = formatGaugeSubtitle(bucket, now);
+        const subtitle = formatGaugeSubtitle(bucket, now, displayMode);
         const color = mapColor(getQuotaColorKey(bucket.remainingFraction));
         const tooltip = formatBucketTooltip(bucket, displayMode, isStale, now);
 

@@ -64,7 +64,7 @@ function buildBucketMarkdown(bucket: NormalizedBucket, overview?: string): strin
 
 export default function AntigravityUsageCommand() {
   const { agyPath } = getPreferenceValues<ExtensionPreferences>();
-  const [displayMode, setDisplayMode] = useState<DisplayMode>("remaining");
+  const [displayMode, setDisplayMode] = useState<DisplayMode>("used");
   const { snapshot, isLoading, isStale, error, revalidate } = useAntigravityUsage(agyPath);
 
   const now = new Date();
@@ -104,8 +104,8 @@ export default function AntigravityUsageCommand() {
           value={displayMode}
           onChange={(val) => setDisplayMode(val as DisplayMode)}
         >
-          <List.Dropdown.Item title="Remaining Quota" value="remaining" />
           <List.Dropdown.Item title="Used Quota" value="used" />
+          <List.Dropdown.Item title="Remaining Quota" value="remaining" />
         </List.Dropdown>
       }
     >
@@ -150,7 +150,7 @@ export default function AntigravityUsageCommand() {
                   key={bucket.id}
                   id={bucket.id}
                   title={bucket.windowLabel === "5h" ? "5-Hour Window" : `${bucket.windowLabel} Window`}
-                  subtitle={countdown ? `Resets in ${countdown}` : "Full"}
+                  subtitle={countdown ? `Resets in ${countdown}` : displayMode === "used" ? "Unused" : "Full"}
                   icon={getProgressIcon(displayFraction, color)}
                   accessories={[
                     {
@@ -169,19 +169,38 @@ export default function AntigravityUsageCommand() {
                           <List.Item.Detail.Metadata.Label title="Window" text={bucket.windowLabel} />
                           <List.Item.Detail.Metadata.Separator />
                           <List.Item.Detail.Metadata.TagList title="Quota">
-                            <List.Item.Detail.Metadata.TagList.Item
-                              text={`${formatPercent(bucket.remainingFraction)} remaining`}
-                              color={color}
-                            />
-                            <List.Item.Detail.Metadata.TagList.Item
-                              text={`${formatPercent(bucket.usedFraction)} used`}
-                              color={Color.SecondaryText}
-                            />
+                            {displayMode === "used" ? (
+                              <>
+                                <List.Item.Detail.Metadata.TagList.Item
+                                  text={`${formatPercent(bucket.usedFraction)} used`}
+                                  color={color}
+                                />
+                                <List.Item.Detail.Metadata.TagList.Item
+                                  text={`${formatPercent(bucket.remainingFraction)} remaining`}
+                                  color={Color.SecondaryText}
+                                />
+                              </>
+                            ) : (
+                              <>
+                                <List.Item.Detail.Metadata.TagList.Item
+                                  text={`${formatPercent(bucket.remainingFraction)} remaining`}
+                                  color={color}
+                                />
+                                <List.Item.Detail.Metadata.TagList.Item
+                                  text={`${formatPercent(bucket.usedFraction)} used`}
+                                  color={Color.SecondaryText}
+                                />
+                              </>
+                            )}
                           </List.Item.Detail.Metadata.TagList>
                           <List.Item.Detail.Metadata.Label
                             title="Resets In"
                             text={
-                              countdown ? `${countdown}${absReset ? ` (${absReset})` : ""}` : "Not started (100% full)"
+                              countdown
+                                ? `${countdown}${absReset ? ` (${absReset})` : ""}`
+                                : displayMode === "used"
+                                  ? "Not started (0% used)"
+                                  : "Not started (100% full)"
                             }
                           />
                           {snapshot ? (
@@ -212,7 +231,7 @@ export default function AntigravityUsageCommand() {
                       <Action.CopyToClipboard title="Copy Usage Summary" content={summaryText} />
                       <Action.CopyToClipboard
                         title="Copy Window Summary"
-                        content={`${bucket.groupName} (${bucket.windowLabel}): ${formatPercent(bucket.remainingFraction)} remaining${countdown ? `, resets in ${countdown}` : ""}`}
+                        content={`${bucket.groupName} (${bucket.windowLabel}): ${pctText} ${displayMode}${countdown ? `, resets in ${countdown}` : ""}`}
                       />
                       <Action title="Open Extension Preferences" icon={Icon.Gear} onAction={openExtensionPreferences} />
                       <Action.OpenInBrowser

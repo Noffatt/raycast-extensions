@@ -62,8 +62,8 @@ Open **Configure Widget** from the widget's action menu to customize how gauges 
 | Preference | Type | Default | Options & Behavior |
 | --- | --- | --- | --- |
 | **Gauge Style** | Dropdown | `Rings` | `Rings` or `Dials` |
-| **Display Mode** | Dropdown | `Remaining Quota` | `Remaining Quota` (percentage left) or `Used Quota` (percentage consumed) |
-| **Gauge Order** | Dropdown | `Lowest Remaining First` | `Lowest Remaining First` sorts from lowest remaining percentage to highest (ties break by shorter window, then Gemini before third-party), keeping narrow widgets focused on your tightest limit. `Default Group Order` keeps model groups together with shorter windows (`5h`, `Daily`, `Weekly`) first inside each group. |
+| **Display Mode** | Dropdown | `Used Quota` | `Used Quota` (percentage consumed, counting up like Claude Usage) or `Remaining Quota` (percentage left) |
+| **Gauge Order** | Dropdown | `Most Used First` | `Most Used First` sorts from highest usage to lowest (ties break by shorter window, then Gemini before third-party), keeping narrow widgets focused on your tightest limit. `Default Group Order` keeps model groups together with shorter windows (`5h`, `Daily`, `Weekly`) first inside each group. |
 | **Model Groups** | Checkbox (`Show Claude and GPT models`) | Checked (`true`) | Uncheck to show only Gemini quotas and hide third-party (Claude/GPT) quotas. |
 
 ### Reading Gauges, Subtitles & Colors
@@ -72,7 +72,7 @@ Open **Configure Widget** from the widget's action menu to customize how gauges 
 - **Subtitles:**
   - `Resets <countdown>` (for example, `Resets 4h 17m`, `Resets 2d 6h`, or `Resets <1m`) when a reset timer is active.
   - `Resetting` when the reset time has been reached.
-  - `Full` when 99.5% or more quota remains and no reset timer has started.
+  - `Unused` (in `Used Quota` mode) or `Full` (in `Remaining Quota` mode) when no quota has been used and no reset timer has started.
 - **Tooltips:** Hovering over a gauge displays the full group name, window, percentage (including remaining percentage when in `Used Quota` mode), reset countdown with local date and time, and a stale-data notice if the last refresh failed.
 - **Color Thresholds:** Gauge colors are **always based on remaining quota**, even when **Display Mode** is set to `Used Quota`:
   - **Green:** 50%–100% remaining
@@ -103,9 +103,9 @@ Run the **Antigravity Usage** command in Raycast when you want a full breakdown 
 ### Browsing & Filtering
 
 - **Search Bar:** Type in `Filter Antigravity model quotas...` to filter quota windows.
-- **Display Mode Dropdown:** Use the top-right dropdown to switch between **Remaining Quota** (default when opened) and **Used Quota**. This toggle is independent of the widget's **Display Mode** setting.
+- **Display Mode Dropdown:** Use the top-right dropdown to switch between **Used Quota** (default when opened) and **Remaining Quota**. This toggle is independent of the widget's **Display Mode** setting.
 - **Grouped Sections:** Quotas are grouped by model group (such as **Gemini Models** and **Claude and GPT models**), with the **5-Hour Window** listed before longer windows (such as **Weekly Window**). Section subtitles show `Updated <time>`, or `Cached (refresh failed)` when displaying stale data.
-- **Row Summary:** Each row displays a color-coded progress icon, the window name, the reset status (`Resets in <countdown>` or `Full`), and a percentage tag (`<X>% remaining` or `<X>% used`).
+- **Row Summary:** Each row displays a color-coded progress icon, the window name, the reset status (`Resets in <countdown>`, `Unused`, or `Full`), and a percentage tag (`<X>% used` or `<X>% remaining`).
 
 ### Detail Pane
 
@@ -115,7 +115,7 @@ Selecting any window displays its full details on the right:
 - **Metadata:**
   - **Model Group** and **Window**
   - **Quota:** Side-by-side tags showing both `% remaining` and `% used`
-  - **Resets In:** Countdown plus the exact local reset date and time, or `Not started (100% full)`
+  - **Resets In:** Countdown plus the exact local reset date and time, or `Not started (0% used)` / `Not started (100% full)`
   - **Last Updated:** Timestamp of the snapshot (marked `(stale)` if the latest refresh failed)
   - **Last Refresh Error:** Displayed alongside cached data if the most recent refresh failed
 
@@ -125,7 +125,7 @@ Selecting any window displays its full details on the right:
 | --- | --- | --- |
 | **Refresh Usage** | `Ctrl+R` (Windows) / `⌘R` (macOS) | Re-queries `agy usage --json` and shows a confirmation toast. |
 | **Copy Usage Summary** | — | Copies a multi-line summary of all model groups and windows in the active display mode. |
-| **Copy Window Summary** | — | Copies the selected row's group, window, remaining percentage, and reset countdown. |
+| **Copy Window Summary** | — | Copies the selected row's group, window, active display-mode percentage, and reset countdown. |
 | **Open Extension Preferences** | — | Opens extension preferences to configure **Antigravity CLI Path**. |
 | **Open Antigravity Usage Docs** | — | Opens Google Antigravity's CLI usage documentation in your browser (labeled **Open Antigravity CLI Docs** in the empty/error view). |
 

@@ -94,7 +94,8 @@ test("parseAgyUsageOutput parses real agy usage JSON payload", () => {
   assert.ok(claudeWeekly);
   assert.equal(claudeWeekly.shortTitle, "Claude/GPT Weekly");
   assert.equal(claudeWeekly.isThirdParty, true);
-  assert.equal(formatGaugeSubtitle(claudeWeekly, now), "Full");
+  assert.equal(formatGaugeSubtitle(claudeWeekly, now), "Unused");
+  assert.equal(formatGaugeSubtitle(claudeWeekly, now, "remaining"), "Full");
 });
 
 test("selectBuckets orders lowest remaining first and filters third-party", () => {
@@ -148,7 +149,11 @@ test("parseAgyUsageOutput surfaces CLI error envelope", () => {
 test("formatUsageSummaryText produces clean clipboard output", () => {
   const now = new Date("2026-12-10T15:57:00Z");
   const snapshot = parseAgyUsageOutput(SAMPLE_AGY_OUTPUT, now);
-  const text = formatUsageSummaryText(snapshot, "remaining", now);
-  assert.match(text, /Gemini Models - 5h: 92% remaining \(resets in 4h 17m\)/);
-  assert.match(text, /Claude and GPT models - Weekly: 100% remaining/);
+  const usedText = formatUsageSummaryText(snapshot, "used", now);
+  assert.match(usedText, /Gemini Models - 5h: 8% used \(resets in 4h 17m\)/);
+  assert.match(usedText, /Claude and GPT models - Weekly: 0% used/);
+
+  const remainingText = formatUsageSummaryText(snapshot, "remaining", now);
+  assert.match(remainingText, /Gemini Models - 5h: 92% remaining \(resets in 4h 17m\)/);
+  assert.match(remainingText, /Claude and GPT models - Weekly: 100% remaining/);
 });

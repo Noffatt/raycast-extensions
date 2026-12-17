@@ -27,7 +27,7 @@
     {
       "name": "antigravity-usage",
       "title": "Antigravity Usage",
-      "description": "View detailed Google Antigravity model group quotas, remaining percentages, and reset timers.",
+      "description": "View detailed Google Antigravity model group quotas, usage percentages, and reset timers.",
       "mode": "view"
     }
   ],
@@ -59,31 +59,31 @@
         {
           "name": "displayMode",
           "title": "Display Mode",
-          "description": "Show percentage remaining (like /usage) or percentage used (like Claude Usage).",
+          "description": "Show percentage used (like Claude Usage) or percentage remaining (like /usage).",
           "type": "dropdown",
           "required": false,
-          "default": "remaining",
+          "default": "used",
           "data": [
-            {
-              "title": "Remaining Quota",
-              "value": "remaining"
-            },
             {
               "title": "Used Quota",
               "value": "used"
+            },
+            {
+              "title": "Remaining Quota",
+              "value": "remaining"
             }
           ]
         },
         {
           "name": "sortOrder",
           "title": "Gauge Order",
-          "description": "Order gauges by lowest remaining quota first (best for narrow widgets) or default group order.",
+          "description": "Order gauges by highest usage first (best for narrow widgets) or default group order.",
           "type": "dropdown",
           "required": false,
           "default": "most-used",
           "data": [
             {
-              "title": "Lowest Remaining First",
+              "title": "Most Used First",
               "value": "most-used"
             },
             {

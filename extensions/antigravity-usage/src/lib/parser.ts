@@ -231,13 +231,17 @@ export function formatAbsoluteResetTime(resetTimeIso?: string): string | undefin
   }).format(date);
 }
 
-export function formatGaugeSubtitle(bucket: NormalizedBucket, now: Date = new Date()): string | undefined {
+export function formatGaugeSubtitle(
+  bucket: NormalizedBucket,
+  now: Date = new Date(),
+  mode: DisplayMode = "used",
+): string | undefined {
   const countdown = formatResetCountdown(bucket.resetTime, now);
   if (countdown) {
     return countdown === "now" ? "Resetting" : `Resets ${countdown}`;
   }
   if (bucket.remainingFraction >= 0.995) {
-    return "Full";
+    return mode === "used" ? "Unused" : "Full";
   }
   return undefined;
 }
