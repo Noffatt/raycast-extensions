@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { classifyUsageError, resolveAgyCandidates } from "../src/lib/agy-helpers.ts";
+import { buildExecEnv, classifyUsageError, resolveAgyCandidates } from "../src/lib/agy-helpers.ts";
 
 test("resolveAgyCandidates respects custom path and expands env vars", () => {
   const prev = process.env.TEST_AGY_DIR;
@@ -31,4 +31,9 @@ test("classifyUsageError distinguishes not-installed, auth, api-key, and timeout
 
   const timedOut = Object.assign(new Error("Command timed out"), { killed: true });
   assert.equal(classifyUsageError(timedOut).kind, "timeout");
+});
+
+test("buildExecEnv disables agy CLI auto-updater to avoid flashing a console window", () => {
+  const env = buildExecEnv();
+  assert.equal(env.AGY_CLI_DISABLE_AUTO_UPDATE, "1");
 });

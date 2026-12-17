@@ -71,6 +71,8 @@ export function buildExecEnv(): NodeJS.ProcessEnv {
     }
   }
   env[pathKey] = parts.join(pathSep);
+  // Prevent `agy` from spawning a detached `--bg-updater` process, which flashes a console window on Windows.
+  env.AGY_CLI_DISABLE_AUTO_UPDATE = "1";
   return env;
 }
 
